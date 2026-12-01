@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Buddy AI</title>
+<style>
+body{font-family:Arial;background:#111827;color:white;text-align:center;padding:20px}
+.card{background:#1f2937;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#22c55e;border:none;padding:12px 20px;border-radius:10px;font-size:16px;color:white}
+input{width:90%;padding:12px;border-radius:10px;border:none;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>📚 Study Buddy AI</h1>
+<p>Un koodave padikkum friend!</p>
+<div class="card">
+<h3>Enna padikka pora?</h3>
+<input id="topic" placeholder="Ex: Photosynthesis">
+<br>
+<button onclick="study()">Study Plan Kodunga</button>
+<p id="result"></p>
+</div>
+<div class="card">
+<h3>⏰ Focus Timer - 25 mins</h3>
+<h2 id="timer">25:00</h2>
+<button onclick="startTimer()">Start</button>
+</div>
+<script>
+function study(){
+let t=document.getElementById("topic").value;
+if(!t){alert("Topic type pannu da!");return;}
+document.getElementById("result").innerHTML="✅ Super! <b>"+t+"</b> ku plan:<br>1. 10 min - Read<br>2. 10 min - Notes edhu<br>3. 5 min - Revision";
+}
+let sec=25*60;
+function startTimer(){
+setInterval(function(){
+sec--; let m=Math.floor(sec/60); let s=sec%60;
+document.getElementById("timer").innerHTML=m+":"+(s<10?"0"+s:s);
+},1000);
+}
+</script>
+</body>
+</html>
